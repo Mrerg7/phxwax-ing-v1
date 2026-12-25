@@ -8,106 +8,35 @@ const contactEmail = 'sales@desertrich.com';
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'Product',
-  name: 'phxwax.ing — Premium Domain',
-  description: 'A rare, high-value premium domain with SEO built directly into the name for professional waxing in Phoenix. Combines exact local keywords (PHX + wax) with a premium .ing TLD.',
-  url: `${siteUrl}/`,
-  image: [
+  '@graph': [
     {
-      '@type': 'ImageObject',
-      contentUrl: ogImage,
-      url: ogImage,
-      width: 1200,
-      height: 630,
-      caption: 'phxwax.ing — Premium Domain for Professional Waxing in Phoenix',
-      representativeOfPage: true,
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      name: 'phxwax.ing',
+      url: `${siteUrl}/`,
+      description: 'Premium Phoenix waxing domain name offered for sale. Serious offers considered.',
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${siteUrl}/#webpage`,
+      url: `${siteUrl}/`,
+      name: 'phxwax.ing — Premium Domain for Sale',
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: ogImage,
+        width: 1200,
+        height: 630,
+      },
+    },
+    {
+      '@type': 'Thing',
+      '@id': `${siteUrl}/#domain`,
+      name: 'phxwax.ing',
+      description: 'Exact-match Phoenix waxing domain registration offered for sale. Serious offers considered via sales@desertrich.com.',
+      url: `${siteUrl}/`,
     },
   ],
-  category: 'Premium Domain Name',
-  brand: {
-    '@type': 'Brand',
-    name: 'phxwax.ing',
-  },
-  offers: {
-    '@type': 'Offer',
-    url: `${siteUrl}/`,
-    price: '0',
-    priceCurrency: 'USD',
-    priceSpecification: {
-      '@type': 'PriceSpecification',
-      price: '0',
-      priceCurrency: 'USD',
-      valueAddedTaxIncluded: false,
-    },
-    availability: 'https://schema.org/InStock',
-    itemCondition: 'https://schema.org/NewCondition',
-    seller: {
-      '@type': 'Organization',
-      name: 'Desert Rich Domains',
-      url: 'https://desertrich.com',
-      email: contactEmail,
-    },
-    shippingDetails: {
-      '@type': 'OfferShippingDetails',
-      shippingRate: {
-        '@type': 'MonetaryAmount',
-        value: 0,
-        currency: 'USD',
-      },
-      shippingDestination: {
-        '@type': 'DefinedRegion',
-        addressCountry: 'US',
-      },
-      deliveryTime: {
-        '@type': 'ShippingDeliveryTime',
-        handlingTime: {
-          '@type': 'QuantitativeValue',
-          minValue: 0,
-          maxValue: 1,
-          unitCode: 'DAY',
-        },
-        transitTime: {
-          '@type': 'QuantitativeValue',
-          minValue: 0,
-          maxValue: 0,
-          unitCode: 'DAY',
-        },
-      },
-    },
-    hasMerchantReturnPolicy: {
-      '@type': 'MerchantReturnPolicy',
-      applicableCountry: 'US',
-      returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
-      merchantReturnDays: 0,
-      name: 'No Returns',
-      description:
-        'Due to the nature of digital domain name assets, returns are not applicable after transfer. Escrow-backed transactions available for buyer protection.',
-    },
-  },
-  review: {
-    '@type': 'Review',
-    author: {
-      '@type': 'Organization',
-      name: 'Desert Rich',
-    },
-    datePublished: '2026-07-04',
-    reviewBody:
-      'A rare Phoenix geo + service domain with SEO built into the name — short, brandable, and exceptionally strong for professional waxing in a major growth metro.',
-    reviewRating: {
-      '@type': 'Rating',
-      ratingValue: '5',
-      bestRating: '5',
-      worstRating: '1',
-    },
-  },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '5',
-    bestRating: '5',
-    worstRating: '1',
-    ratingCount: 1,
-    reviewCount: 1,
-  },
 };
 ---
 
